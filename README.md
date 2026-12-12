@@ -1,28 +1,58 @@
-# OMEGA - Discord gamebot
+# OMEGA: AI Game Assistant
 
-OMEGA is a Discord chatbot designed to assist gamers with queries about various games. Using advanced similarity search, OMEGA retrieves information from indexed PDF walkthroughs in a Pinecone vector database, ensuring precise and relevant responses. Seamlessly integrated with Discord, OMEGA allows users to interact through text commands, enhancing their gaming experience with prompt and accurate guidance.
+OMEGA is an AI assistant that answers players' questions about video games, using retrieval-augmented generation (RAG) over official game walkthroughs. Players can ask it questions in a **Discord server** or on a **website with text and voice chat**, and save useful tips to a personal journal.
 
-Beyond Discord, OMEGA is accessible via a dedicated website that supports both text and voice interaction, offering convenience and accessibility to a broader audience. The website also features a journal for users to save and organize tips provided by the chatbot, making it easy to revisit and reference valuable insights.
+<img width="1710" alt="OMEGA website" src="https://github.com/ekecolin/OMEGAproject/assets/117390062/fe8307f5-e1c5-4be6-95de-0a460d1b1ed7">
 
-## Getting Started
+## How it works
 
-1. Need a Discord account
-2. Need a Pinecone account
-3. Need an Elevenlabs account
-4. Enter in your API keys in the env file such as Discord token, OpenAIKey, OPENAIOrganisation, ElevenlabsAPIKey, ElevenlabsVoiceID, PineconeAPIKey, PineconeEnvironment and PineconeIndexName
+1. **Indexing:** game walkthrough PDFs (The Last of Us 1 & 2, The Witcher 3, Red Dead Redemption 2, Shining Force) are parsed, split into chunks, embedded with OpenAI and stored in a **Pinecone** vector database (`srcofpdf/scripts/createIndex.ts`).
+2. **Retrieval:** when a player asks a question, the three most relevant passages are found by semantic similarity search.
+3. **Generation:** those passages are passed to an OpenAI chat model through **LangChain**, so answers stay grounded in the walkthroughs rather than guessed.
+4. **Voice:** on the website, replies can be read aloud using **ElevenLabs** text-to-speech.
 
-### Installing
+## Features
 
-#### PDF to Pinecone
-1. Go to the srcofpdf folder
-2. Install `npm install -g ts-node`
-3. Install `npm install pdf-parse`
-4. To execute, run: `ts-node scripts/createIndex.ts
-5. To start on your server, run 'npm run dev'
+- **Discord bot** with `!start`, `!ask`, `!help`, `!clear` and `!ping` commands
+- **Web chat** with text and voice responses
+- **Journal** page for saving and organising tips
+- **Recommendation** page for discovering games by genre
+- **Tests:** Jest unit tests for the Discord bot's commands (`tests/`)
 
-#### Discord bot
-1. Open another terminal to run the discord bot
-2. To execute, run: 'node discordgamebot.js'
+## Tech stack
 
-<img width="1710" alt="Screenshot 2024-06-08 at 09 57 53" src="https://github.com/ekecolin/OMEGAproject/assets/117390062/fe8307f5-e1c5-4be6-95de-0a460d1b1ed7">
+TypeScript · JavaScript · Next.js · React · Chakra UI · Node.js / Express · OpenAI · LangChain · Pinecone · ElevenLabs · discord.js · Jest · Vercel
 
+## Project structure
+
+```
+srcofpdf/        Next.js app: chat API routes, Pinecone indexing script, walkthrough PDFs
+srcofweb/        Website: home, journal and recommendation pages
+discordGamebot.js            Discord bot and its commands
+discordGamebotAPIserver.js   API the bot calls for answers
+tests/           Jest tests for the bot
+```
+
+## Running it locally
+
+You need accounts and API keys for **OpenAI**, **Pinecone**, **ElevenLabs** and a **Discord** bot.
+
+```bash
+# 1. Install dependencies
+npm install
+cd srcofpdf && npm install
+
+# 2. Add your keys
+cp .env.example .env            # in both the root and srcofpdf/ folders, then fill them in
+
+# 3. Index the walkthroughs into Pinecone (run once, from srcofpdf/)
+npx ts-node scripts/createIndex.ts
+
+# 4. Start the web app (from srcofpdf/)
+npm run dev
+
+# 5. In a second terminal, start the Discord bot (from the root folder)
+node discordGamebot.js
+```
+
+Run the tests with `npm test` from the root folder.
