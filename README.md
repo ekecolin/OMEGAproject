@@ -56,3 +56,7 @@ node discordGamebot.js
 ```
 
 Run the tests with `npm test` from the root folder.
+
+## Author
+
+Built by **Colin Ekedigwe**: [LinkedIn](https://linkedin.com/in/colin-ekedigwe) · [GitHub](https://github.com/ekecolin)
