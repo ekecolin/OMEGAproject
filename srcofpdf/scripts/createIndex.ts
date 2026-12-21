@@ -8,7 +8,6 @@ const { PDFLoader } = require("langchain/document_loaders/fs/pdf");
 const { CharacterTextSplitter } = require("langchain/text_splitter");
 
 dotenv.config();
-console.log(`PINECONE_API_KEY: ${process.env.PINECONE_API_KEY}`);
 console.log(`PINECONE_ENVIRONMENT: ${process.env.PINECONE_ENVIRONMENT}`);
 console.log(`PINECONE_INDEX: ${process.env.PINECONE_INDEX}`);
 
